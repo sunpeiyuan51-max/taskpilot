@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="TaskPilot is a lightweight browser-based kanban board.">
+    <title>TaskPilot</title>
+    <link rel="stylesheet" href="src/styles.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Local-first kanban</p>
+        <h1>TaskPilot</h1>
+      </div>
+      <div class="header-actions">
+        <button class="icon-button" id="exportButton" type="button" title="Export board" aria-label="Export board">
+          <span aria-hidden="true">v</span>
+        </button>
+        <label class="icon-button file-button" title="Import board" aria-label="Import board">
+          <span aria-hidden="true">^</span>
+          <input id="importInput" type="file" accept="application/json">
+        </label>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="task-form-panel" aria-labelledby="formTitle">
+        <h2 id="formTitle">New Task</h2>
+        <form id="taskForm">
+          <label>
+            Title
+            <input id="titleInput" name="title" type="text" maxlength="80" placeholder="Ship the landing page" required>
+          </label>
+          <label>
+            Description
+            <textarea id="descriptionInput" name="description" rows="4" maxlength="240" placeholder="Add enough detail to make the next step obvious."></textarea>
+          </label>
+          <div class="form-grid">
+            <label>
+              Priority
+              <select id="priorityInput" name="priority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </label>
+            <label>
+              Due
+              <input id="dueInput" name="due" type="date">
+            </label>
+          </div>
+          <label>
+            Status
+            <select id="statusInput" name="status">
+              <option value="todo">Todo</option>
+              <option value="doing">Doing</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Add Task</button>
+        </form>
+      </section>
+
+      <section class="board-area" aria-label="Task board">
+        <div class="toolbar">
+          <label class="search-box">
+            Search
+            <input id="searchInput" type="search" placeholder="Filter by title or description">
+          </label>
+          <label>
+            Priority
+            <select id="filterInput">
+              <option value="All">All</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="board" id="board">
+          <section class="column" data-status="todo" aria-labelledby="todoTitle">
+            <div class="column-heading">
+              <h2 id="todoTitle">Todo</h2>
+              <span class="count" data-count="todo">0</span>
+            </div>
+            <div class="task-list" data-list="todo"></div>
+          </section>
+          <section class="column" data-status="doing" aria-labelledby="doingTitle">
+            <div class="column-heading">
+              <h2 id="doingTitle">Doing</h2>
+              <span class="count" data-count="doing">0</span>
+            </div>
+            <div class="task-list" data-list="doing"></div>
+          </section>
+          <section class="column" data-status="done" aria-labelledby="doneTitle">
+            <div class="column-heading">
+              <h2 id="doneTitle">Done</h2>
+              <span class="count" data-count="done">0</span>
+            </div>
+            <div class="task-list" data-list="done"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <template id="taskTemplate">
+      <article class="task-card" draggable="true">
+        <div class="task-topline">
+          <span class="priority"></span>
+          <button class="delete-button" type="button" title="Delete task" aria-label="Delete task">x</button>
+        </div>
+        <h3></h3>
+        <p class="description"></p>
+        <div class="task-meta">
+          <span class="due"></span>
+          <select class="status-select" aria-label="Change task status">
+            <option value="todo">Todo</option>
+            <option value="doing">Doing</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+      </article>
+    </template>
+
+    <script src="src/app.js"></script>
+  </body>
+</html>
